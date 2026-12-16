@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #07110e;
+  --color-panel: #101a16;
+  --color-panel-2: #16221c;
+  --color-line: #24332b;
+  --color-fog: #9aafa3;
+  --color-snow: #eef5f0;
+  --color-amber: #e4a03a;
+  --color-amber-soft: #f3c56a;
+  --color-mint: #3fad7a;
+  --color-coral: #d2644f;
+  --color-sand: #c9b896;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--color-snow);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(228, 160, 58, 0.14), transparent 55%),
+    radial-gradient(900px 500px at 90% 0%, rgba(63, 173, 122, 0.1), transparent 50%),
+    linear-gradient(180deg, #0a1410 0%, var(--color-ink) 40%, #050a08 100%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-rise {
+  animation: rise 0.7s ease-out both;
+}
+
+.animate-grow {
+  transform-origin: left center;
+  animation: grow-x 0.8s ease-out both;
+}
