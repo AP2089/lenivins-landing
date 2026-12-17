@@ -49,4 +49,7 @@ jobs:
             cd "$ROOT"
             docker compose up -d --build landing
 
+            echo "==> Health"
+            curl -fsS -o /dev/null -w "%{http_code}\n" http://127.0.0.1:30300/ || true
+
             echo "==> Done"
